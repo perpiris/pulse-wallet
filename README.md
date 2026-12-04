@@ -183,6 +183,8 @@ CreateWalletRequest (Api) → CreateWalletCommand (Application) → CreateWallet
 ```
 
 ### Design decisions
+The reasoning and trade-offs behind each one are in [docs/](docs/README.md) (a project brief and ADRs).
+
 - **Controllers**, with plural lowercase routes (`api/wallets`)
 - **One handler per use case**, no mediator library
 - **Request → Command in, Result → Response out:** the HTTP contract is kept separate from the use cases
