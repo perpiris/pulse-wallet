@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using PulseWallet.Application.Abstractions;
 using PulseWallet.Application.ExchangeRates;
+using PulseWallet.Application.Reconciliation;
 using PulseWallet.Application.Transfers;
 using PulseWallet.Application.Wallets;
 using PulseWallet.Domain.Ledger;
@@ -14,6 +15,7 @@ using PulseWallet.Infrastructure.Http;
 using PulseWallet.Infrastructure.Persistence;
 using PulseWallet.Infrastructure.Persistence.Queries;
 using PulseWallet.Infrastructure.Persistence.Repositories;
+using PulseWallet.Infrastructure.Reconciliation;
 
 namespace PulseWallet.Infrastructure;
 
@@ -37,8 +39,22 @@ public static class DependencyInjection
         services.AddScoped<IUnitOfWork>(sp => sp.GetRequiredService<PulseWalletDbContext>());
 
         services.AddExchangeRates(configuration);
+        services.AddReconciliation(configuration);
 
         return services;
+    }
+
+    private static void AddReconciliation(this IServiceCollection services, IConfiguration configuration)
+    {
+        services.AddScoped<IReconciliationQueries, ReconciliationQueries>();
+
+        TimeSpan interval = configuration.GetValue<TimeSpan?>("Reconciliation:Interval")
+            ?? throw new InvalidOperationException("Reconciliation:Interval is not configured.");
+        services.AddHostedService(sp => new ReconciliationService(
+            sp.GetRequiredService<IServiceScopeFactory>(),
+            sp.GetRequiredService<TimeProvider>(),
+            interval,
+            sp.GetRequiredService<ILogger<ReconciliationService>>()));
     }
 
     private static void AddExchangeRates(this IServiceCollection services, IConfiguration configuration)

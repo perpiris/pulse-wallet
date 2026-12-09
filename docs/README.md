@@ -22,5 +22,6 @@
 | [15](adr/0015-rate-limiting.md) | Rate limiting per user |
 | [16](adr/0016-observability.md) | Serilog + OpenTelemetry |
 | [17](adr/0017-frontend.md) | Angular in the same repo, same origin |
+| [18](adr/0018-reconciliation-job.md) | Reconciliation job: read-only checks that report, never fix |
 
 A new decision gets the next number; a reversed one is marked *Superseded by N*, never deleted.

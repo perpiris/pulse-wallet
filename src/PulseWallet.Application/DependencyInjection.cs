@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using PulseWallet.Application.Reconciliation.RunReconciliation;
 using PulseWallet.Application.Transfers.CreateTransfer;
 using PulseWallet.Application.Transfers.GetTransferById;
 using PulseWallet.Application.Wallets.CreateWallet;
@@ -22,6 +23,7 @@ public static class DependencyInjection
         services.AddScoped<WithdrawFromWalletHandler>();
         services.AddScoped<CreateTransferHandler>();
         services.AddScoped<GetTransferByIdHandler>();
+        services.AddScoped<RunReconciliationHandler>();
 
         services.AddSingleton(TimeProvider.System);
 

@@ -10,4 +10,6 @@ public static class PulseWalletTags
     public const string TransferId = "pulsewallet.transfer.id";
     public const string IdempotentReplay = "pulsewallet.idempotent_replay";
     public const string CrossCurrency = "pulsewallet.transfer.cross_currency";
+    public const string ReconciliationBalanceMismatches = "pulsewallet.reconciliation.balance_mismatches";
+    public const string ReconciliationTransferMismatches = "pulsewallet.reconciliation.transfer_mismatches";
 }

@@ -8,6 +8,6 @@
 - The ledger is the audit trail and lets a balance be rebuilt.
 - The stored balance makes reads and the overdraft check cheap, so the ledger isn't summed on every request.
 
-**Consequences:** The balance and the ledger could drift apart if a bug writes one without the other. The planned reconciliation job (#16) reports mismatches and never fixes money automatically. A mistake is corrected with a new entry (a reversal, #19), never by editing an old one.
+**Consequences:** The balance and the ledger could drift apart if a bug writes one without the other. The reconciliation job (ADR 18) reports mismatches and never fixes money automatically. A mistake is corrected with a new entry (a reversal, #19), never by editing an old one.
 
 **Alternatives:** Event sourcing (the balance exists only as a projection). That's more powerful but much more complex.
